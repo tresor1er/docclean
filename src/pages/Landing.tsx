@@ -2,13 +2,14 @@ import { ArrowRight, Check, Download, ScanSearch, ShieldCheck, Zap } from 'lucid
 import { Link } from 'react-router-dom';
 import PayButton from '../components/PayButton';
 import { FREE_PLAN, MONETIZATION_ENABLED, PLANS } from '../config';
+import { useAuth } from '../context/AuthContext';
 import { TEMPLATES } from '../data/templates';
 
 const BENEFITS = [
   {
     icon: Zap,
     title: '100 % gratuit pour démarrer',
-    text: 'Crée ton CV et exporte-le sans compte ni carte bancaire. La sauvegarde cloud est facultative.',
+    text: 'Crée ton CV et exporte-le sans compte ni carte bancaire. Tes documents restent sur cet appareil.',
   },
   {
     icon: ScanSearch,
@@ -130,6 +131,9 @@ function MiniTemplate({ id }: { id: string }) {
 }
 
 export default function Landing() {
+  const { configured } = useAuth();
+  const features = configured ? [...FREE_PLAN.features, 'Synchronisation cloud facultative'] : FREE_PLAN.features;
+
   return (
     <div>
       {/* Hero */}
@@ -139,7 +143,9 @@ export default function Landing() {
         <div className="relative mx-auto max-w-4xl px-4 pb-20 pt-16 text-center sm:px-6 sm:pt-24">
           <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
             <ShieldCheck size={14} />
-            Sans compte pour commencer · Données locales ou synchronisation cloud au choix
+            {configured
+              ? 'Sans compte pour commencer · Synchronisation cloud facultative'
+              : 'Sans compte · Documents enregistrés sur cet appareil'}
           </span>
           <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl">
             Un CV propre et <span className="text-gradient">compatible ATS</span> en quelques clics
@@ -222,7 +228,9 @@ export default function Landing() {
         <p className="mx-auto mt-2 max-w-xl text-center text-sm text-muted">
           {MONETIZATION_ENABLED
             ? 'Commence gratuitement. Paie une seule fois si tu veux retirer le filigrane et débloquer tous les modèles.'
-            : 'Crée ton CV, exporte tes PDF et synchronise tes documents sans abonnement ni paiement.'}
+            : configured
+              ? 'Crée ton CV, exporte tes PDF et synchronise tes documents sans abonnement ni paiement.'
+              : 'Crée ton CV et exporte tes PDF sans abonnement ni paiement. Tes documents restent sur cet appareil.'}
         </p>
 
         <div className={`mx-auto mt-8 grid gap-4 ${MONETIZATION_ENABLED ? 'lg:grid-cols-3' : 'max-w-md'}`}>
@@ -232,7 +240,7 @@ export default function Landing() {
             <p className="text-xs text-muted">{FREE_PLAN.period}</p>
             <p className="mt-3 text-sm text-muted">{FREE_PLAN.tagline}</p>
             <ul className="mt-4 flex-1 space-y-2 text-sm">
-              {FREE_PLAN.features.map((f) => (
+              {features.map((f) => (
                 <li key={f} className="flex items-start gap-2">
                   <Check size={16} className="mt-0.5 shrink-0 text-accent" />
                   {f}

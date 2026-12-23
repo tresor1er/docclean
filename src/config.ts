@@ -27,7 +27,7 @@ export const FREE_PLAN = {
     '5 modèles de CV',
     'Export PDF A4 sans filigrane',
     'Générateur de plan de rapport de stage',
-    'Sauvegarde locale et synchronisation cloud facultative',
+    'Sauvegarde locale de tes documents',
   ],
 };
 

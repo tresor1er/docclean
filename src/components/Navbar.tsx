@@ -7,6 +7,7 @@ interface Props {
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
   userEmail: string | null;
+  accountEnabled: boolean;
   onOpenAccount: () => void;
 }
 
@@ -15,7 +16,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
     isActive ? 'bg-elevated text-fg' : 'text-muted hover:text-fg'
   }`;
 
-export default function Navbar({ theme, onToggleTheme, userEmail, onOpenAccount }: Props) {
+export default function Navbar({ theme, onToggleTheme, userEmail, accountEnabled, onOpenAccount }: Props) {
   const { isPro, openModal } = usePro();
 
   return (
@@ -44,15 +45,17 @@ export default function Navbar({ theme, onToggleTheme, userEmail, onOpenAccount 
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onOpenAccount}
-            aria-label={userEmail ? 'Ouvrir mon compte et la synchronisation' : 'Créer un compte ou se connecter'}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-xs font-semibold text-muted transition hover:bg-elevated hover:text-fg"
-          >
-            {userEmail ? <Cloud size={14} /> : <LogIn size={14} />}
-            <span className="hidden sm:inline">{userEmail ? 'Mon compte' : 'Connexion'}</span>
-          </button>
+          {accountEnabled && (
+            <button
+              type="button"
+              onClick={onOpenAccount}
+              aria-label={userEmail ? 'Ouvrir mon compte et la synchronisation' : 'Créer un compte ou se connecter'}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-xs font-semibold text-muted transition hover:bg-elevated hover:text-fg"
+            >
+              {userEmail ? <Cloud size={14} /> : <LogIn size={14} />}
+              <span className="hidden sm:inline">{userEmail ? 'Mon compte' : 'Connexion'}</span>
+            </button>
+          )}
           {MONETIZATION_ENABLED && (
             <button
               type="button"

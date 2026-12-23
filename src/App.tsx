@@ -47,7 +47,7 @@ function AppContent({
   theme: Theme;
   setTheme: (theme: Theme) => void;
 }) {
-  const { recoveryPending, user } = useAuth();
+  const { configured, recoveryPending, user } = useAuth();
   const { ready } = useAppData();
   const [accountOpen, setAccountOpen] = useState(false);
   const openAccount = useCallback(() => setAccountOpen(true), []);
@@ -65,6 +65,7 @@ function AppContent({
           theme={theme}
           onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
           userEmail={user?.email ?? null}
+          accountEnabled={configured || import.meta.env.DEV}
           onOpenAccount={openAccount}
         />
         <main className="flex-1">

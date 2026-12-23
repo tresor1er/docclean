@@ -29,7 +29,6 @@ export default function AccountModal({ open, onClose }: Props) {
   const {
     authError,
     configured,
-    configurationError,
     recoveryPending,
     sendPasswordReset,
     signIn,
@@ -191,11 +190,9 @@ export default function AccountModal({ open, onClose }: Props) {
           </div>
         ) : !configured ? (
           <div className="mt-5 rounded-xl border border-line bg-bg/50 p-4">
-            <p className="text-sm font-semibold">Configuration nécessaire</p>
-            {configurationError && <p role="alert" className="mt-2 text-xs text-red-400">{configurationError}</p>}
-            <p className="mt-2 text-xs leading-relaxed text-muted">
-              Ajoute <code>VITE_SUPABASE_URL</code> et <code>VITE_SUPABASE_ANON_KEY</code> dans{' '}
-              <code>.env.local</code>, puis redémarre le serveur. Les données restent locales en attendant.
+            <p role="status" className="text-xs leading-relaxed text-muted">
+              La synchronisation en ligne n’est pas disponible pour le moment. Tes documents restent enregistrés sur
+              cet appareil.
             </p>
             {authError && <p role="alert" className="mt-2 text-xs text-red-400">{authError}</p>}
           </div>

@@ -4,7 +4,6 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 interface AuthContextValue {
   client: SupabaseClient | null;
   configured: boolean;
-  configurationError: string | null;
   loading: boolean;
   user: User | null;
   authError: string | null;
@@ -47,6 +46,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!client) {
+      if (configurationError && import.meta.env.DEV) {
+        console.error('Configuration Supabase invalide :', configurationError);
+      }
       setLoading(false);
       return;
     }
@@ -80,7 +82,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       active = false;
       subscription.unsubscribe();
     };
-  }, [client]);
+  }, [client, configurationError]);
 
   const signIn = useCallback(
     async (email: string, password: string) => {
@@ -132,7 +134,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       client,
       configured: client !== null,
-      configurationError,
       loading,
       user,
       recoveryPending,
@@ -145,7 +146,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }),
     [
       client,
-      configurationError,
       loading,
       user,
       recoveryPending,
