@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Thème sombre par défaut. Les couleurs sont des triplets RGB pour supporter l'opacité Tailwind (bg-accent/10). */
+:root {
+  --bg: 2 6 23;
+  --surface: 15 23 42;
+  --elevated: 30 41 59;
+  --line: 51 65 85;
+  --fg: 248 250 252;
+  --muted: 148 163 184;
+  --accent: 52 211 153; /* émeraude */
+  --electric: 59 130 246; /* bleu électrique */
+  --on-accent: 2 6 23;
+  color-scheme: dark;
+}
+
+:root.light {
+  --bg: 248 250 252;
+  --surface: 255 255 255;
+  --elevated: 241 245 249;
+  --line: 226 232 240;
+  --fg: 15 23 42;
+  --muted: 100 116 139;
+  --accent: 5 150 105;
+  --electric: 37 99 235;
+  --on-accent: 255 255 255;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.3);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-onaccent shadow-glow hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-surface/60 text-fg hover:bg-elevated;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface/70 backdrop-blur;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-bg/60 px-3 py-2 text-sm text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium text-muted;
+  }
+  .hero-glow {
+    background:
+      radial-gradient(60% 55% at 50% 0%, rgb(var(--electric) / 0.22), transparent 70%),
+      radial-gradient(40% 40% at 85% 20%, rgb(var(--accent) / 0.14), transparent 70%);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgb(var(--line) / 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--line) / 0.35) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+  }
+  .text-gradient {
+    background-image: linear-gradient(90deg, rgb(var(--electric)), rgb(var(--accent)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
