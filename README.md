@@ -17,7 +17,8 @@ npm run preview    # teste la version de production en local
 docclean/
 ├─ index.html · package.json · vite.config.ts · tsconfig.json
 ├─ tailwind.config.js · postcss.config.js · vercel.json · .env.example
-├─ public/            favicon.svg · _redirects (Cloudflare Pages)
+├─ public/            favicon.svg
+├─ wrangler.jsonc     (Cloudflare Workers, fichiers statiques et fallback SPA)
 └─ src/
    ├─ main.tsx · App.tsx · index.css · config.ts   (prix, liens de paiement, codes Pro)
    ├─ types/cv.ts
@@ -42,8 +43,8 @@ vercel --prod
 ```
 Ou : pousse le projet sur GitHub, puis « Add New Project » sur vercel.com. Le fichier `vercel.json` gère les routes `/cv` et `/rapport`.
 
-### Cloudflare Pages
-Build command : `npm run build` — Output directory : `dist`. Le fichier `public/_redirects` gère les routes.
+### Cloudflare Workers
+Build command : `npm run build` — Assets directory : `dist`. Le fichier `wrangler.jsonc` configure le fallback SPA pour les routes de l'application. Ne pas ajouter de règle catch-all dans `_redirects` : elle entre en conflit avec le traitement HTML de Workers.
 
 ## Offres payantes (désactivées actuellement)
 
@@ -57,7 +58,7 @@ Toutes les fonctions et les trois modèles sont gratuits pour le moment. Pour r�
 2. Dans **SQL Editor**, exécute [`supabase/schema.sql`](./supabase/schema.sql). La table active Row Level Security et n'autorise chaque utilisateur qu'à lire et modifier sa propre ligne.
 3. Copie `.env.example` vers `.env.local`, puis renseigne `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` depuis **Project Settings → API**. N'utilise jamais la clé `service_role` dans l'application.
 4. Redémarre le serveur Vite (`npm run dev`). Le bouton **Connexion** permet de créer un compte, se connecter et réinitialiser un mot de passe. À la première connexion, les données locales sont copiées vers le compte s'il n'a pas encore de documents ; sinon, les données du compte remplacent celles du navigateur.
-5. Pour le déploiement, ajoute les deux variables `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` aux variables d'environnement de build de Vercel ou Cloudflare Pages, puis redéploie.
+5. Pour le déploiement, ajoute les deux variables `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` aux variables d'environnement de build de Vercel ou Cloudflare, puis redéploie.
 6. Configure l'URL de redirection du site dans **Authentication → URL Configuration** de Supabase pour la confirmation d'adresse et la récupération de mot de passe.
 
 Sans les variables Supabase, l'application reste utilisable en mode local. En cas d'échec réseau, les modifications restent enregistrées localement et l'état de synchronisation apparaît dans **Mon compte**.
