@@ -3,6 +3,8 @@ import type { CvData, TemplateId } from '../../types/cv';
 import { PAGE_H, PAGE_W } from './pageSize';
 import ScaledPage from './ScaledPage';
 import ClassicAcademic from './templates/ClassicAcademic';
+import Chronological from './templates/Chronological';
+import CreativeStudent from './templates/CreativeStudent';
 import MinimalAts from './templates/MinimalAts';
 import ModernTech from './templates/ModernTech';
 
@@ -22,7 +24,11 @@ export default function CvPreview({ data, template, watermark }: Props) {
         className="relative bg-white text-slate-900 shadow-2xl shadow-black/40"
         style={{ width: PAGE_W, minHeight: PAGE_H }}
       >
-        {template === 'modern-tech' ? (
+        {template === 'chronologique' ? (
+          <Chronological data={data} />
+        ) : template === 'etudiant-creatif' ? (
+          <CreativeStudent data={data} />
+        ) : template === 'modern-tech' ? (
           <ModernTech data={data} />
         ) : template === 'classic-academic' ? (
           <ClassicAcademic data={data} />

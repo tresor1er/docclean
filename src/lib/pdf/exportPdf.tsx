@@ -1,5 +1,5 @@
 import type { CvData, TemplateId } from '../../types/cv';
-import type { GeneratedPlan } from '../reportPlan';
+import type { GeneratedPlan, PlanPdfStyle } from '../reportPlan';
 import { downloadBlob, slugify } from '../utils';
 
 // @react-pdf/renderer est volumineux : il n'est chargé qu'au moment de l'export (import dynamique).
@@ -14,11 +14,11 @@ export async function exportCvPdf(data: CvData, template: TemplateId, watermark:
   downloadBlob(blob, slug ? `cv-${slug}.pdf` : 'cv-docclean.pdf');
 }
 
-export async function exportPlanPdf(plan: GeneratedPlan, watermark: boolean): Promise<void> {
+export async function exportPlanPdf(plan: GeneratedPlan, watermark: boolean, style: PlanPdfStyle = 'epure'): Promise<void> {
   const [{ pdf }, { PlanPdfDocument }] = await Promise.all([
     import('@react-pdf/renderer'),
     import('./PlanDocument'),
   ]);
-  const blob = await pdf(<PlanPdfDocument plan={plan} watermark={watermark} />).toBlob();
+  const blob = await pdf(<PlanPdfDocument plan={plan} watermark={watermark} style={style} />).toBlob();
   downloadBlob(blob, 'plan-rapport-de-stage.pdf');
 }

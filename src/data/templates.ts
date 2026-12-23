@@ -27,6 +27,18 @@ export const TEMPLATES: TemplateMeta[] = [
     description: 'Police à empattements, formation en premier : parfait pour études et stages.',
     premium: true,
   },
+  {
+    id: 'chronologique',
+    name: 'Chronologique',
+    description: 'Dates mises en évidence et parcours structuré sur une frise facile à parcourir.',
+    premium: false,
+  },
+  {
+    id: 'etudiant-creatif',
+    name: 'Étudiant Créatif',
+    description: 'En-tête coloré et compétences visibles, pensé pour les profils étudiants et créatifs.',
+    premium: false,
+  },
 ];
 
 export function getTemplate(id: TemplateId): TemplateMeta {

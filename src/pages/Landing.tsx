@@ -26,6 +26,8 @@ const TEMPLATE_PREVIEWS: Record<string, string> = {
   'minimal-ats': 'bg-white',
   'modern-tech': 'bg-white',
   'classic-academic': 'bg-white',
+  chronologique: 'bg-white',
+  'etudiant-creatif': 'bg-white',
 };
 
 /** Mini-schéma décoratif de chaque modèle. */
@@ -36,7 +38,42 @@ function MiniTemplate({ id }: { id: string }) {
 
   return (
     <div className={`aspect-[210/297] w-full overflow-hidden rounded-md shadow-lg ${TEMPLATE_PREVIEWS[id]}`} aria-hidden="true">
-      {id === 'modern-tech' ? (
+      {id === 'chronologique' ? (
+        <div className="space-y-2 p-3">
+          <div className="h-2.5 w-2/3 rounded-full bg-slate-800" />
+          <div className="h-1 w-1/2 rounded-full bg-slate-400" />
+          <div className="h-px bg-slate-300" />
+          {[0, 1, 2].map((item) => (
+            <div key={item} className="grid grid-cols-[22%_1fr] gap-2 pt-1">
+              <div className="h-1.5 rounded-full bg-emerald-600" />
+              <div className="space-y-1.5 border-l-2 border-emerald-200 pl-2">
+                {bar('90%', true)}
+                {bar('100%')}
+                {bar('76%')}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : id === 'etudiant-creatif' ? (
+        <div className="space-y-2 p-3">
+          <div className="rounded-sm bg-emerald-700 p-2">
+            <div className="h-2 w-2/3 rounded-full bg-white" />
+            <div className="mt-1 h-1 w-1/2 rounded-full bg-emerald-200" />
+          </div>
+          <div className="h-1.5 w-1/4 rounded-full bg-slate-800" />
+          {bar('100%')}
+          {bar('82%')}
+          <div className="h-1.5 w-1/3 rounded-full bg-emerald-700" />
+          <div className="flex gap-1">
+            <div className="h-2 w-1/4 rounded-full bg-emerald-200" />
+            <div className="h-2 w-1/3 rounded-full bg-emerald-200" />
+            <div className="h-2 w-1/4 rounded-full bg-emerald-200" />
+          </div>
+          <div className="h-1.5 w-1/4 rounded-full bg-slate-800" />
+          {bar('100%')}
+          {bar('78%')}
+        </div>
+      ) : id === 'modern-tech' ? (
         <div className="flex h-full">
           <div className="w-1/3 space-y-2 bg-slate-900 p-2">
             <div className="h-1.5 w-2/3 rounded-full bg-emerald-400" />
@@ -141,7 +178,9 @@ export default function Landing() {
 
       {/* Modèles */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6" id="modeles">
-        <h2 className="text-center text-2xl font-bold sm:text-3xl">3 modèles, un seul clic pour changer</h2>
+        <h2 className="text-center text-2xl font-bold sm:text-3xl">
+          {TEMPLATES.length} modèles, un seul clic pour changer
+        </h2>
         <p className="mx-auto mt-2 max-w-xl text-center text-sm text-muted">
           L’aperçu se met à jour pendant que tu écris. Change de modèle sans rien ressaisir.
         </p>

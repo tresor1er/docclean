@@ -24,7 +24,7 @@ export const FREE_PLAN = {
   tagline: 'Toutes les fonctionnalités sont accessibles gratuitement.',
   features: [
     'Éditeur de CV en temps réel',
-    '3 modèles de CV',
+    '5 modèles de CV',
     'Export PDF A4 sans filigrane',
     'Générateur de plan de rapport de stage',
     'Sauvegarde locale et synchronisation cloud facultative',

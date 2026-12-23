@@ -4,7 +4,13 @@ import { usePro } from '../context/ProContext';
 import { DURATIONS, FIELD_PROFILES } from '../data/reportPlans';
 import { useAppData } from '../context/AppDataContext';
 import { exportPlanPdf } from '../lib/pdf/exportPdf';
-import { generatePlan, planToMarkdown, type PlanInput, type PlanNode } from '../lib/reportPlan';
+import {
+  generatePlan,
+  PLAN_PDF_STYLES,
+  planToMarkdown,
+  type PlanInput,
+  type PlanNode,
+} from '../lib/reportPlan';
 import { copyText, downloadBlob } from '../lib/utils';
 import { Field } from '../components/ui/Field';
 
@@ -67,7 +73,7 @@ export default function ReportPlanner() {
     setError(null);
     setExporting(true);
     try {
-      await exportPlanPdf(plan, !isPro);
+      await exportPlanPdf(plan, !isPro, form.pdfStyle);
     } catch (e) {
       console.error(e);
       setError('Impossible de générer le PDF. Réessaie, ou recharge la page.');
@@ -132,6 +138,60 @@ export default function ReportPlanner() {
             onChange={(v) => update({ company: v })}
             placeholder="Nom de l’entreprise ou de la structure"
           />
+
+          <fieldset>
+            <legend className="label">Style du PDF du plan</legend>
+            <p className="mb-2 text-xs text-muted">Le document exporté reste un plan de rapport, pas un rapport complet.</p>
+            <div className="grid gap-2" role="radiogroup" aria-label="Style du PDF du plan">
+              {PLAN_PDF_STYLES.map((style) => (
+                <button
+                  key={style.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={form.pdfStyle === style.id}
+                  onClick={() => update({ pdfStyle: style.id })}
+                  className={`rounded-lg border p-3 text-left transition ${
+                    form.pdfStyle === style.id
+                      ? 'border-accent bg-accent/10'
+                      : 'border-line bg-surface/60 hover:border-muted'
+                  }`}
+                >
+                  <span className="block text-sm font-semibold">{style.name}</span>
+                  <span className="mt-0.5 block text-xs text-muted">{style.description}</span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          <details className="rounded-lg border border-line px-3 py-2">
+            <summary className="cursor-pointer text-sm font-semibold">Personnaliser la couverture (facultatif)</summary>
+            <div className="mt-3 space-y-3">
+              <Field
+                label="Nom de l’étudiant"
+                value={form.studentName}
+                onChange={(v) => update({ studentName: v })}
+                placeholder="Prénom Nom"
+              />
+              <Field
+                label="Établissement"
+                value={form.institution}
+                onChange={(v) => update({ institution: v })}
+                placeholder="Nom de l’établissement"
+              />
+              <Field
+                label="Encadrant"
+                value={form.supervisor}
+                onChange={(v) => update({ supervisor: v })}
+                placeholder="Nom de l’encadrant"
+              />
+              <Field
+                label="Année universitaire"
+                value={form.academicYear}
+                onChange={(v) => update({ academicYear: v })}
+                placeholder="2025–2026"
+              />
+            </div>
+          </details>
         </section>
 
         <section aria-live="polite">

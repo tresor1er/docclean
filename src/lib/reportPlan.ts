@@ -1,5 +1,36 @@
 import { DURATIONS, FIELD_PROFILES } from '../data/reportPlans';
 
+export type PlanPdfStyle = 'epure' | 'academique' | 'moderne';
+
+export const PLAN_PDF_STYLES: { id: PlanPdfStyle; name: string; description: string }[] = [
+  {
+    id: 'epure',
+    name: 'Épuré',
+    description: 'Le plan directement, sans page de couverture.',
+  },
+  {
+    id: 'academique',
+    name: 'Académique',
+    description: 'Couverture sobre, centrée et adaptée aux études.',
+  },
+  {
+    id: 'moderne',
+    name: 'Moderne',
+    description: 'Couverture colorée et mise en page contemporaine.',
+  },
+];
+
+export interface PlanCoverInfo {
+  projectTitle: string;
+  company: string;
+  field: string;
+  duration: string;
+  studentName: string;
+  institution: string;
+  supervisor: string;
+  academicYear: string;
+}
+
 export interface PlanNode {
   title: string;
   points?: string[];
@@ -11,6 +42,11 @@ export interface PlanInput {
   projectTitle: string;
   weeks: number;
   company: string;
+  pdfStyle: PlanPdfStyle;
+  studentName: string;
+  institution: string;
+  supervisor: string;
+  academicYear: string;
 }
 
 export const DEFAULT_PLAN_INPUT: PlanInput = {
@@ -18,6 +54,11 @@ export const DEFAULT_PLAN_INPUT: PlanInput = {
   projectTitle: '',
   weeks: 8,
   company: '',
+  pdfStyle: 'epure',
+  studentName: '',
+  institution: '',
+  supervisor: '',
+  academicYear: '',
 };
 
 export function normalizePlanInput(raw: unknown): PlanInput {
@@ -32,6 +73,13 @@ export function normalizePlanInput(raw: unknown): PlanInput {
       ? (value.weeks as number)
       : DEFAULT_PLAN_INPUT.weeks,
     company: typeof value.company === 'string' ? value.company : '',
+    pdfStyle: PLAN_PDF_STYLES.some((style) => style.id === value.pdfStyle)
+      ? (value.pdfStyle as PlanPdfStyle)
+      : DEFAULT_PLAN_INPUT.pdfStyle,
+    studentName: typeof value.studentName === 'string' ? value.studentName : '',
+    institution: typeof value.institution === 'string' ? value.institution : '',
+    supervisor: typeof value.supervisor === 'string' ? value.supervisor : '',
+    academicYear: typeof value.academicYear === 'string' ? value.academicYear : '',
   };
 }
 
@@ -40,6 +88,7 @@ export interface GeneratedPlan {
   meta: string[];
   pageHint: string;
   sections: PlanNode[];
+  cover: PlanCoverInfo;
 }
 
 /** Répartit les semaines de stage en grandes phases (le nombre de phases dépend de la durée). */
@@ -183,6 +232,16 @@ export function generatePlan(input: PlanInput): GeneratedPlan {
     ],
     pageHint: pageHint(input.weeks),
     sections,
+    cover: {
+      projectTitle: project,
+      company,
+      field: profile.label,
+      duration: duration ? duration.label : `${input.weeks} semaines`,
+      studentName: input.studentName.trim(),
+      institution: input.institution.trim(),
+      supervisor: input.supervisor.trim(),
+      academicYear: input.academicYear.trim(),
+    },
   };
 }
 

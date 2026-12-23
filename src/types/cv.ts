@@ -1,4 +1,9 @@
-export type TemplateId = 'minimal-ats' | 'modern-tech' | 'classic-academic';
+export type TemplateId =
+  | 'minimal-ats'
+  | 'modern-tech'
+  | 'classic-academic'
+  | 'chronologique'
+  | 'etudiant-creatif';
 
 export interface PersonalInfo {
   fullName: string;

@@ -33,6 +33,10 @@ docclean/
    └─ pages/           Landing · Editor · ReportPlanner
 ```
 
+### Modèles de CV et de rapport
+
+Le générateur de CV propose cinq mises en page : Minimaliste ATS, Moderne Tech, Classique Académique, Chronologique et Étudiant Créatif. Le PDF du plan de rapport peut être exporté en style épuré, avec une couverture académique ou avec une couverture moderne. Les informations de couverture sont facultatives et restent dans les données du plan existantes.
+
 ## Déploiement gratuit
 
 ### Vercel
@@ -48,7 +52,7 @@ Build command : `npm run build` — Assets directory : `dist`. Le fichier `wrang
 
 ## Offres payantes (désactivées actuellement)
 
-Toutes les fonctions et les trois modèles sont gratuits pour le moment. Pour réactiver les offres payantes ultérieurement, passe `MONETIZATION_ENABLED` à `true` dans `src/config.ts`, configure les liens dans `.env.local` (`VITE_PAYMENT_LINK_STUDENT`, `VITE_PAYMENT_LINK_PRO`) et livre les codes listés dans `VITE_PRO_CODES`.
+Toutes les fonctions et les cinq modèles sont gratuits pour le moment. Pour réactiver les offres payantes ultérieurement, passe `MONETIZATION_ENABLED` à `true` dans `src/config.ts`, configure les liens dans `.env.local` (`VITE_PAYMENT_LINK_STUDENT`, `VITE_PAYMENT_LINK_PRO`) et livre les codes listés dans `VITE_PRO_CODES`.
 
 **Limite à connaître** : les variables `VITE_*` sont intégrées au code envoyé au navigateur, donc un utilisateur technique peut retrouver les codes. Le paiement Pro reste désactivé tant que les liens ne sont pas configurés. Pour une vraie protection, valider les achats côté serveur avec des codes à usage unique.
 
@@ -65,6 +69,6 @@ Sans les variables Supabase, l'application reste utilisable en mode local. En ca
 
 ## Points d'attention
 
-- Les trois modèles et tous les exports sont gratuits actuellement. Les offres payantes sont désactivées dans `src/config.ts`.
+- Les cinq modèles et tous les exports sont gratuits actuellement. Les offres payantes sont désactivées dans `src/config.ts`.
 - Les PDF contiennent du vrai texte (sélectionnable, lisible par les ATS) grâce à `@react-pdf/renderer`. Ils utilisent les polices PDF standard : les caractères hors alphabet latin (ex. emoji) ne sont pas garantis.
 - L'aperçu HTML et le PDF sont deux rendus distincts, très proches mais pas identiques au pixel près : vérifie toujours le PDF final.
